@@ -1,0 +1,25 @@
+[Unit]
+Description=Veronica Discord Bot & Web Dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=EC2_USER
+WorkingDirectory=/opt/veronica
+EnvironmentFile=/opt/veronica/.env
+ExecStart=/opt/veronica/.venv/bin/python /opt/veronica/bot.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/veronica
+
+[Install]
+WantedBy=multi-user.target

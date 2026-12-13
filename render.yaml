@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: veronica-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: ADMIN_USER_IDS
+        sync: false
+      - key: ALLOWED_GUILD_IDS
+        sync: false
+      - key: AUTO_LEAVE_UNALLOWED_GUILDS
+        value: "true"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DASHBOARD_ENABLED
+        value: "true"
+      - key: DASHBOARD_PASSWORD
+        sync: false
+      - key: ADMIN_DASHBOARD_PASSWORD
+        sync: false
+      - key: DASHBOARD_SESSION_SECRET
+        generateValue: true
+      - key: MAX_UPLOAD_MB
+        value: "20"
+      - key: IG_USE_EMBED_FIXER
+        value: "1"
+      - key: DB_PATH
+        value: veronica.db
